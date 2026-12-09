@@ -1,20 +1,22 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import guests from '../assets/img/booths-arches-guests.webp';
+import guests from '../assets/photos/birthday-hall.jpg';
+import poster from '../assets/photos/celebration-poster.jpg';
 import { wa } from '../config/site';
 
-const points = ['Birthdays & anniversaries', 'Office lunches & team dinners', 'Large group seating', 'Set menus on request'];
+// Occasions from HakkaLand's own celebration poster.
+const points = ['Birthday celebrations', 'Anniversaries', 'Kitty parties', 'Private parties', 'Family get-togethers', 'Corporate events'];
 ---
 
 <section class="section celebrate" aria-labelledby="cel-title">
   <div class="container">
     <div class="cel-card reveal">
-      <Image src={guests} alt="Guests dining in booths under the brick arches" class="cel-img" widths={[640, 960]} sizes="(max-width: 900px) 100vw, 1200px" />
+      <Image src={guests} alt="The HakkaLand dining hall decorated for a birthday" class="cel-img" widths={[640, 960]} sizes="(max-width: 900px) 100vw, 1200px" />
       <div class="cel-shade" aria-hidden="true"></div>
       <div class="cel-content">
         <p class="eyebrow">Celebrations &amp; groups</p>
-        <h2 class="h2" id="cel-title">Got a reason to <em>celebrate?</em></h2>
+        <h2 class="h2" id="cel-title">Every occasion deserves a <em>celebration</em></h2>
         <p class="lead">Tell us the date, the headcount and the occasion — we'll set up the booths, sort the menu and have the sizzlers ready.</p>
         <ul class="cel-points">
           {points.map((p) => <li>{p}</li>)}
@@ -26,6 +28,9 @@ const points = ['Birthdays & anniversaries', 'Office lunches & team dinners', 'L
           <button class="btn btn--ghost" data-reserve><Icon name="calendar" /> Reserve a table</button>
         </div>
       </div>
+      <figure class="cel-poster" aria-hidden="true">
+        <Image src={poster} alt="" widths={[360, 560]} sizes="300px" />
+      </figure>
     </div>
   </div>
 </section>
@@ -38,8 +43,18 @@ const points = ['Birthdays & anniversaries', 'Office lunches & team dinners', 'L
     padding: clamp(28px, 5vw, 72px);
   }
   .cel-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-  .cel-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20, 16, 14, 0.95) 0%, rgba(20, 16, 14, 0.8) 45%, rgba(20, 16, 14, 0.2) 100%); }
+  .cel-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20, 16, 14, 0.95) 0%, rgba(20, 16, 14, 0.8) 45%, rgba(20, 16, 14, 0.55) 100%); }
   .cel-content { max-width: 560px; }
+  .cel-card { gap: 48px; justify-content: space-between; }
+  .cel-poster {
+    margin: 0; flex: none; width: clamp(220px, 24vw, 310px);
+    transform: rotate(4deg); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+    transition: transform 0.5s;
+  }
+  .cel-poster:hover { transform: rotate(0deg) scale(1.02); }
+  .cel-poster img { width: 100%; height: auto; }
+  @media (max-width: 900px) { .cel-poster { display: none; } }
   .cel-points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; margin-top: 28px; }
   .cel-points li { position: relative; padding-left: 22px; font-weight: 600; font-size: 0.95rem; }
   .cel-points li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--neon); }

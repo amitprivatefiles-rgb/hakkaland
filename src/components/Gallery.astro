@@ -1,40 +1,40 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Icon from './Icon.astro';
-import storefront from '../assets/img/storefront-day.webp';
-import wokSpread from '../assets/img/wok-spread-skillets.webp';
-import dayLattice from '../assets/img/day-lattice-balloons.webp';
-import nasi from '../assets/img/nasi-goreng-banana-leaf.webp';
-import cheers from '../assets/img/drinks-cheers.webp';
-import arch from '../assets/img/arch-column-moody.webp';
-import skewers from '../assets/img/grilled-herb-skewers.webp';
-import redMocktail from '../assets/img/neon-red-mocktail.webp';
-import dayHall from '../assets/img/day-long-hall.webp';
-import crispy from '../assets/img/crispy-chicken-plate.webp';
-import neonNoodles from '../assets/img/noodles-neon-bowl.webp';
-import dimsum2 from '../assets/img/dimsum-steamer-2.webp';
-import blueChairs from '../assets/img/day-glass-blue-chairs.webp';
-import fish from '../assets/img/crumb-fried-fish.webp';
-import sateGreen from '../assets/img/sate-hibachi-green.webp';
-import margarita from '../assets/img/drinks-margarita-icedtea.webp';
+import entrance from '../assets/photos/entrance-arch-close.jpg';
+import satayHibachi from '../assets/photos/satay-hibachi.jpg';
+import glassWall from '../assets/photos/glass-wall-dining.jpg';
+import curry from '../assets/photos/thai-green-curry-portrait.jpg';
+import neonTandoor from '../assets/photos/neon-sign-tandoor.jpg';
+import wok from '../assets/photos/wok-special.jpg';
+import archesDining from '../assets/photos/arches-dining.jpg';
+import baoPortrait from '../assets/photos/bao-portrait.jpg';
+import blueBooths from '../assets/photos/blue-booths.jpg';
+import tikka from '../assets/photos/tikka-selfie-wall.jpg';
+import barPortrait from '../assets/photos/bar-portrait.jpg';
+import sataySmoke from '../assets/photos/satay-hibachi-portrait.jpg';
+import archesSquare from '../assets/photos/arches-booths-square.jpg';
+import spread from '../assets/photos/table-spread.jpg';
+import neonPlanters from '../assets/photos/neon-sign-planters.jpg';
+import dimsum from '../assets/photos/dimsum-steamer.jpg';
 
 const photos = [
-  { src: storefront, alt: 'The HakkaLand entrance and neon sign in daylight' },
-  { src: wokSpread, alt: 'A spread of wok dishes in cast-iron skillets' },
-  { src: cheers, alt: 'Friends raising mason-jar drinks' },
-  { src: nasi, alt: 'Nasi goreng with a fried egg on banana leaf' },
-  { src: arch, alt: 'A brick column glowing under amber light' },
-  { src: redMocktail, alt: 'A red mocktail beneath the neon sign' },
-  { src: dayLattice, alt: 'The lattice dining area with balloons by day' },
-  { src: skewers, alt: 'Herb-marinated grilled skewers' },
-  { src: dayHall, alt: 'The long dining hall with blue chairs by day' },
-  { src: crispy, alt: 'Crispy chicken served on a patterned plate' },
-  { src: neonNoodles, alt: 'A bowl of noodles under the neon sign' },
-  { src: dimsum2, alt: 'Dim sum in a bamboo steamer' },
-  { src: sateGreen, alt: 'Green herb saté on a tabletop hibachi' },
-  { src: blueChairs, alt: 'Glass-walled dining area with cobalt chairs' },
-  { src: fish, alt: 'Crumb-fried fish with dip on a tiled table' },
-  { src: margarita, alt: 'A margarita and iced tea under the arches' },
+  { src: entrance, alt: 'The carved HakkaLand arch and “Bar Open” sign at the entrance' },
+  { src: satayHibachi, alt: 'Satay skewers on a tabletop hibachi with prawn crackers' },
+  { src: glassWall, alt: 'Cobalt chairs and tiled tables by the glass wall, with the Selfie neon' },
+  { src: curry, alt: 'Thai green curry with a tomato rose over rice' },
+  { src: neonTandoor, alt: 'The HakkaLand neon sign with “Indian & Tandoor” below' },
+  { src: wok, alt: 'A wok-tossed chilli dish served on a long platter' },
+  { src: archesDining, alt: 'The dining room with red brick arches and long windows' },
+  { src: baoPortrait, alt: 'Stuffed bao lined up in a stand' },
+  { src: blueBooths, alt: 'Blue booths and patterned tile tables by the windows' },
+  { src: tikka, alt: 'Tandoori tikka at the Selfie wall' },
+  { src: barPortrait, alt: 'The wooden bar lit in amber and red' },
+  { src: sataySmoke, alt: 'Herb satay on a hibachi grill' },
+  { src: archesSquare, alt: 'Maroon tufted booths under the arches' },
+  { src: spread, alt: 'A spread of satay, momos and mocktails' },
+  { src: neonPlanters, alt: 'The HakkaLand sign above the planter-lined entrance' },
+  { src: dimsum, alt: 'Momos in a bamboo steamer in front of the bar' },
 ];
 
 const full = await Promise.all(photos.map((p) => getImage({ src: p.src, width: 1360, format: 'webp' })));
@@ -45,8 +45,8 @@ const full = await Promise.all(photos.map((p) => getImage({ src: p.src, width: 1
     <div class="section-head reveal">
       <div>
         <p class="eyebrow">Gallery</p>
-        <h2 class="h2" id="gal-title">Day to <em>night</em></h2>
-        <p class="lead">Sunlit lunches by the glass walls, neon-lit dinners under the arches.</p>
+        <h2 class="h2" id="gal-title">Arches, neon &amp; <em>a lot of flavour</em></h2>
+        <p class="lead">Sunlit tables by the glass walls, neon-lit dinners under the arches. Tap any photo to open it.</p>
       </div>
     </div>
 

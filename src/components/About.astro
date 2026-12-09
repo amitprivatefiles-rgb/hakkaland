@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import booths from '../assets/img/booths-arches-wide.webp';
-import tileTable from '../assets/img/tile-table-night.webp';
+import booths from '../assets/photos/arches-booths-square.jpg';
+import tileTable from '../assets/photos/neon-sign-planters.jpg';
 import bistroY from '../assets/brand/bistro-y.png';
 import royalPalace from '../assets/brand/nrs-royal-palace.png';
 
@@ -12,7 +12,7 @@ const family = [
 ];
 
 const features = [
-  { icon: 'arch', title: 'Brick arches & booths', text: 'Tufted leather booths under warm LED-lit arches, on hand-patterned Peranakan tiles.' },
+  { icon: 'arch', title: 'Brick arches & booths', text: 'Tufted maroon booths under red brick arches, on hand-patterned Peranakan tiles.' },
   { icon: 'glass', title: 'A full bar', text: 'Mocktails, shakes, beer and cocktails — from the backlit bar at the far end of the room.' },
   { icon: 'cake', title: 'Made for celebrations', text: 'Birthdays, anniversaries and office dinners. Big tables are easy to arrange.' },
 ] as const;
@@ -43,10 +43,10 @@ const features = [
 
     <div class="about-media reveal">
       <figure class="media-main">
-        <Image src={booths} alt="Leather booths beneath illuminated brick arches" widths={[480, 720]} sizes="(max-width: 900px) 90vw, 520px" />
+        <Image src={booths} alt="Maroon tufted booths beneath HakkaLand’s red brick arches" widths={[480, 720]} sizes="(max-width: 900px) 90vw, 520px" />
       </figure>
       <figure class="media-sub">
-        <Image src={tileTable} alt="A patterned tile table lit by a pendant lamp" widths={[320, 520]} sizes="(max-width: 900px) 45vw, 260px" />
+        <Image src={tileTable} alt="The glowing HakkaLand sign above the planter-lined entrance" widths={[320, 520]} sizes="(max-width: 900px) 45vw, 260px" />
       </figure>
       <div class="media-badge">
         <strong>5th</strong>

@@ -11,7 +11,15 @@ export const SITE = {
 
   phone: '+91 74399 91345', // from the District listing
   phoneClean: '917439991345',
-  whatsappUrl: 'https://wa.me/917439991345',
+  // WhatsApp chats go to the second number (+91 91470 79777).
+  whatsappUrl: 'https://wa.me/919147079777',
+  // Second number printed on HakkaLand's own posters; also the WhatsApp number.
+  phone2: '+91 91470 79777',
+  phone2Clean: '919147079777',
+
+  company: 'Buono Gusto Foods Private Limited',
+  group: { name: 'NRS Group', url: 'https://www.nrsgroups.in/' },
+  siteUrl: 'https://hakkaland.vercel.app',
 
   address: {
     line1: '5th Floor, Star Mall',

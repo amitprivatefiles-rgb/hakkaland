@@ -1,9 +1,9 @@
 ---
 import { Image } from 'astro:assets';
-import barShelf from '../assets/img/bar-shelf.webp';
-import mojito from '../assets/img/drinks-mojito.webp';
-import blueLagoon from '../assets/img/drinks-blue-lagoon.webp';
-import masonJars from '../assets/img/drinks-mason-jars.webp';
+import barShelf from '../assets/photos/bar-counter.jpg';
+import mojito from '../assets/photos/bar-portrait.jpg';
+import blueLagoon from '../assets/photos/bartender.jpg';
+import masonJars from '../assets/photos/table-spread.jpg';
 import { MENU, rupee } from '../lib/menu';
 
 const featured = ['Virgin Mojito', 'Virgin Blue Lagoon', 'Mango Margarita', 'Death by Kiss', 'Peach Iced Tea', 'Fresh Lime Soda'];
@@ -36,10 +36,10 @@ const drinks = featured
     </div>
 
     <div class="bar-media reveal">
-      <figure class="bm bm-a"><Image src={barShelf} alt="Backlit bar shelves with bottles and glassware" widths={[480, 800]} sizes="(max-width: 900px) 92vw, 560px" /></figure>
-      <figure class="bm bm-b"><Image src={mojito} alt="A mojito with mint and lime" widths={[300, 500]} sizes="(max-width: 900px) 30vw, 180px" /></figure>
-      <figure class="bm bm-c"><Image src={blueLagoon} alt="Blue Lagoon and an iced tea on a tiled table" widths={[300, 500]} sizes="(max-width: 900px) 30vw, 180px" /></figure>
-      <figure class="bm bm-d"><Image src={masonJars} alt="Iced tea served in mason jars" widths={[300, 500]} sizes="(max-width: 900px) 30vw, 180px" /></figure>
+      <figure class="bm bm-a"><Image src={barShelf} alt="The backlit HakkaLand bar with bottle shelves and a match on the screen" widths={[480, 800]} sizes="(max-width: 900px) 92vw, 560px" /></figure>
+      <figure class="bm bm-b"><Image src={mojito} alt="Bar stools along the glowing wooden bar" widths={[300, 500]} sizes="(max-width: 900px) 30vw, 180px" /></figure>
+      <figure class="bm bm-c"><Image src={blueLagoon} alt="A HakkaLand bartender pouring a blue cocktail" widths={[300, 500]} sizes="(max-width: 900px) 30vw, 180px" /></figure>
+      <figure class="bm bm-d"><Image src={masonJars} alt="Mocktails beside satay and momos on a tiled table" widths={[300, 500]} sizes="(max-width: 900px) 30vw, 180px" /></figure>
     </div>
   </div>
 </section>
@@ -62,6 +62,8 @@ const drinks = featured
   .bm img { width: 100%; height: 100%; object-fit: cover; }
   .bm-a { grid-column: 1 / -1; aspect-ratio: 16 / 10; border-radius: var(--radius-lg); }
   .bm-b, .bm-c, .bm-d { aspect-ratio: 3 / 4; }
+  .bm-c img { object-position: 60% 50%; }
+  .bm-d img { object-position: 22% 50%; }
 
   @media (max-width: 900px) {
     .bar-grid { grid-template-columns: 1fr; }

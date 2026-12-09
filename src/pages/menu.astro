@@ -5,6 +5,7 @@ import VegMark from '../components/VegMark.astro';
 import DietMarks from '../components/DietMarks.astro';
 import { MENU, rupee, hasVeg, hasNonVeg } from '../lib/menu';
 import { SITE } from '../config/site';
+import WhatsAppChat from '../components/WhatsAppChat.astro';
 ---
 
 <Layout title="Menu — HakkaLand, Star Mall Madhyamgram" description="The full HakkaLand menu: soups, momos & bao, satay, starters, sizzlers, tandoori, rice & noodles, Thai curries, Indian gravies & breads, desserts, mocktails and shakes.">
@@ -47,6 +48,7 @@ import { SITE } from '../config/site';
     </div>
     <p class="foot">Menu and prices subject to change</p>
   </main>
+  <WhatsAppChat />
 </Layout>
 
 <style>
