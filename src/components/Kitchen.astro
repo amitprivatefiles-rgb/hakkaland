@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import chef from '../assets/photos/kitchen-chef.jpg';
+import chopping from '../assets/photos/kitchen-chopping.jpg';
+import momo from '../assets/photos/kitchen-momo.jpg';
+import serve from '../assets/photos/kitchen-serve.jpg';
+
+const steps = [
+  { n: '01', title: 'Prep', text: 'Fresh vegetables, cut by hand.' },
+  { n: '02', title: 'Fold', text: 'Momos pleated one at a time.' },
+  { n: '03', title: 'Fire', text: 'Woks on full flame, tandoor glowing.' },
+  { n: '04', title: 'Serve', text: 'Straight from the pass to your table.' },
+];
+---
+
+<section class="section kitchen" id="kitchen" aria-labelledby="kit-title">
+  <div class="container kit-grid">
+    <div class="kit-copy reveal">
+      <p class="eyebrow">A day in our kitchen</p>
+      <h2 class="h2" id="kit-title">Behind every plate, <em>a little fire</em></h2>
+      <p class="lead">
+        Behind every plate of sizzling Indo-Chinese is passion, precision and a lot of wok heat. Our chefs cook every order fresh,
+        from the first chop to the final garnish.
+      </p>
+      <ol class="kit-steps">
+        {steps.map((s) => (
+          <li>
+            <span>{s.n}</span>
+            <div><strong>{s.title}</strong><p>{s.text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="kit-media reveal">
+      <figure class="km km-main"><Image src={chef} alt="A HakkaLand chef in red whites seasoning chilli chicken beside momos and fried rice" widths={[480, 800]} sizes="(max-width: 900px) 92vw, 460px" /></figure>
+      <figure class="km km-a"><Image src={chopping} alt="A chef slicing peppers on a wooden board, in black and white" widths={[320, 520]} sizes="(max-width: 900px) 45vw, 240px" /></figure>
+      <figure class="km km-b"><Image src={momo} alt="Gloved hands pleating a momo, in black and white" widths={[320, 520]} sizes="(max-width: 900px) 45vw, 240px" /></figure>
+      <figure class="km km-c"><Image src={serve} alt="A chef passing a plate of chilli chicken across the counter" widths={[320, 520]} sizes="(max-width: 900px) 45vw, 240px" /></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .kit-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .kit-steps { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
+  .kit-steps li { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
+  .kit-steps span {
+    font-family: var(--font-display); font-style: italic; font-size: 1.5rem; line-height: 1; color: var(--neon);
+  }
+  .kit-steps strong { display: block; font-weight: 700; }
+  .kit-steps p { color: var(--muted); font-size: 0.92rem; }
+
+  .kit-media { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: repeat(3, auto); gap: 14px; }
+  .km { margin: 0; overflow: hidden; border-radius: var(--radius); box-shadow: var(--shadow); }
+  .km img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s, filter 0.6s; }
+  .km:hover img { transform: scale(1.04); }
+  .km-main { grid-row: 1 / 4; aspect-ratio: auto; border-radius: var(--radius-lg); }
+  .km-a, .km-b, .km-c { aspect-ratio: 4 / 3; }
+  .km-a img, .km-b img { filter: grayscale(1) contrast(1.05); }
+  .km-a:hover img, .km-b:hover img { filter: none; }
+
+  @media (max-width: 900px) {
+    .kit-grid { grid-template-columns: 1fr; }
+    .kit-media { grid-template-columns: 1fr 1fr; }
+    .km-main { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 4 / 4.2; }
+    .km-c { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  }
+  @media (max-width: 520px) { .kit-steps { grid-template-columns: 1fr; } }
+</style>

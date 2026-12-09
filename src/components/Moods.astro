@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import slow from '../assets/photos/mood-slow-plate.jpg';
+import mocktails from '../assets/photos/mood-mocktails.jpg';
+import reset from '../assets/photos/mood-reset-hour.jpg';
+import dnd from '../assets/photos/mood-do-not-disturb.jpg';
+import sweet from '../assets/photos/mood-sweet-tooth.jpg';
+
+// HakkaLand's "mode on" campaign: each mood points to the part of the menu that fits it.
+const moods = [
+  { img: slow, mood: 'Slow plate', line: 'Thai green curry, one unhurried spoonful at a time.', href: '#menu' },
+  { img: mocktails, mood: 'Mocktails', line: 'Something cold and glowing from the bar.', href: '#bar' },
+  { img: reset, mood: 'Reset hour', line: 'A table for two under the arches.', href: '#visit' },
+  { img: dnd, mood: 'Do not disturb', line: 'You, a hot satay skewer, and nothing else.', href: '#signatures' },
+  { img: sweet, mood: 'Sweet tooth', line: 'Darsaan with ice cream to finish.', href: '#menu' },
+];
+---
+
+<section class="section section--alt moods" id="moods" aria-labelledby="mood-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Pick your mood</p>
+        <h2 class="h2" id="mood-title">Which mode are you <em>on today?</em></h2>
+        <p class="lead">Straight from our feed: the HakkaLand moods. Tap one and we’ll show you where to start.</p>
+      </div>
+    </div>
+  </div>
+  <ul class="mood-row" role="list">
+    {moods.map((m) => (
+      <li class="mood reveal">
+        <a href={m.href}>
+          <span class="mood-img"><Image src={m.img} alt={`HakkaLand “${m.mood}” post`} widths={[320, 560]} sizes="(max-width: 640px) 72vw, 300px" /></span>
+          <strong>{m.mood} <span aria-hidden="true">· On</span></strong>
+          <span class="mood-line">{m.line}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .mood-row {
+    display: grid; grid-auto-flow: column; grid-auto-columns: clamp(230px, 22vw, 300px); gap: 18px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    padding: 4px var(--gutter) 8px;
+    scroll-padding-inline: var(--gutter);
+  }
+  .mood-row::-webkit-scrollbar { display: none; }
+  .mood { scroll-snap-align: start; }
+  .mood a { display: grid; gap: 10px; }
+  .mood-img {
+    display: block; aspect-ratio: 4 / 4.6; overflow: hidden; border-radius: var(--radius-lg);
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .mood-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.6s; }
+  .mood a:hover .mood-img img { transform: scale(1.04); }
+  .mood strong { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; margin-top: 6px; }
+  .mood strong span { color: var(--neon); font-style: italic; font-weight: 500; }
+  .mood-line { color: var(--muted); font-size: 0.92rem; }
+  @media (max-width: 640px) { .mood-row { grid-auto-columns: 72vw; } }
+  /* Desktop: all five side by side inside the page width. */
+  @media (min-width: 1100px) {
+    .mood-row {
+      grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); overflow: visible;
+      max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter);
+    }
+  }
+</style>

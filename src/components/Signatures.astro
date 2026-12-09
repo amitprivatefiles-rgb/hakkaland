@@ -2,20 +2,20 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import DietMarks from './DietMarks.astro';
-import bao from '../assets/img/bao-oyster-bbq.webp';
-import sate from '../assets/img/sate-hibachi.webp';
-import crispy from '../assets/img/crispy-chicken-plate.webp';
-import sizzler from '../assets/img/glazed-sizzler-chicken.webp';
-import noodles from '../assets/img/noodles-chilli-chicken.webp';
-import brownie from '../assets/img/sizzling-brownie.webp';
+import satay from '../assets/photos/satay-glazed.jpg';
+import momo from '../assets/photos/dimsum-steamer.jpg';
+import bao from '../assets/photos/bao-bar.jpg';
+import mushroom from '../assets/photos/moti-malai-mushroom.jpg';
+import curry from '../assets/photos/thai-green-curry.jpg';
+import darsaan from '../assets/photos/darsaan.jpg';
 
 const dishes = [
-  { img: sate, name: 'BBQ Satay', cat: 'World of satay', desc: 'Paneer or chicken skewers, grilled over a tabletop charcoal hibachi.', price: 'from ₹369', veg: 'both' },
-  { img: sizzler, name: 'BBQ Sizzler', cat: 'Sizzlers', desc: 'Chicken, basa, vetki or prawn, served hissing on a cast-iron plate.', price: 'from ₹499', veg: false },
-  { img: bao, name: 'Bao', cat: 'Momo & bao', desc: 'Pillowy steamed buns with paneer or chicken.', price: '₹269', veg: 'both' },
-  { img: crispy, name: 'Crispy Chicken', cat: 'Starters', desc: 'Golden, crunchy and tossed hot from the wok.', price: '₹399', veg: false },
-  { img: noodles, name: 'Pan Fried Noodles', cat: 'Gravy noodles', desc: 'Crisp-edged noodles under a glossy, saucy stir-fry.', price: 'from ₹249', veg: 'both' },
-  { img: brownie, name: 'Brownie with Ice Cream', cat: 'Dessert', desc: 'Warm brownie topped with a scoop of ice cream.', price: '₹299', veg: true },
+  { img: satay, name: 'BBQ Satay', cat: 'World of satay', desc: 'Glazed paneer or chicken skewers, charred over a tabletop hibachi.', price: 'from ₹369', veg: 'both' },
+  { img: momo, name: 'Chicken Steam Momo', cat: 'Momo & bao', desc: 'Juicy chicken momos steamed in bamboo, served with fiery red chutney.', price: '₹220', veg: false },
+  { img: bao, name: 'Bao', cat: 'Momo & bao', desc: 'Pillowy steamed buns stuffed with paneer or chicken.', price: '₹269', veg: 'both' },
+  { img: mushroom, name: 'Moti Malai Mushroom', cat: 'Tandoori', desc: 'Creamy malai-marinated mushrooms, kissed by the tandoor.', price: '₹359', veg: true },
+  { img: curry, name: 'Thai Curry Green', cat: 'Thai', desc: 'Fragrant green curry with jasmine rice — veg, chicken, fish or prawn.', price: 'from ₹320', veg: 'both' },
+  { img: darsaan, name: 'Darsaan', cat: 'Dessert', desc: 'Crisp honey-glazed noodles with ice cream and chocolate drizzle.', price: '₹199', veg: true },
 ];
 ---
 
@@ -25,7 +25,7 @@ const dishes = [
       <div>
         <p class="eyebrow">Signatures</p>
         <h2 class="h2" id="sig-title">What everyone <em>orders</em></h2>
-        <p class="lead">The plates that keep regulars coming back — from charcoal satay to cast-iron sizzlers.</p>
+        <p class="lead">The plates that keep regulars coming back — from hibachi satay to bamboo-steamed momos.</p>
       </div>
       <a class="link-arrow" href="#menu">See the full menu <Icon name="arrow" /></a>
     </div>

@@ -40,6 +40,7 @@ const year = new Date().getFullYear();
       <h3>Contact</h3>
       <ul>
         <li><a href={`tel:+${SITE.phoneClean}`}>{SITE.phone}</a></li>
+        <li><a href={`tel:+${SITE.phone2Clean}`}>{SITE.phone2}</a></li>
         <li><a href={SITE.whatsappUrl} target="_blank" rel="noopener">WhatsApp</a></li>
         {socials.map(([name, url]) => <li><a href={url} target="_blank" rel="noopener" class="cap">{name}</a></li>)}
       </ul>
@@ -47,7 +48,7 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="container footer-bottom">
-    <p>© {year} {SITE.name}. All rights reserved.</p>
+    <p>© {year} {SITE.name} · {SITE.company} · Part of <a href={SITE.group.url} target="_blank" rel="noopener">{SITE.group.name}</a></p>
     <p>Prices exclusive of taxes · Menu subject to availability</p>
   </div>
 </footer>

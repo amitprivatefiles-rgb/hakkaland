@@ -1,20 +1,37 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import heroImg from '../assets/img/hero-neon-night.webp';
+import arches from '../assets/photos/arches-booths-wide.jpg';
+import neon from '../assets/photos/storefront-neon.jpg';
+import spread from '../assets/photos/table-spread.jpg';
+import entrance from '../assets/photos/entrance-arch.jpg';
+
+// Crossfading hero photos (first one loads eagerly).
+const slides = [
+  { src: arches, alt: 'Tufted booths under HakkaLand’s glowing red brick arches', pos: '50% 55%' },
+  { src: neon, alt: 'The HakkaLand neon sign over the dining room', pos: '30% 40%' },
+  { src: spread, alt: 'Satay, momos and mocktails spread across a tiled table', pos: '50% 50%' },
+  { src: entrance, alt: 'The carved HakkaLand arch at the entrance', pos: '40% 50%' },
+];
 import { SITE } from '../config/site';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <Image
-    src={heroImg}
-    alt="HakkaLand's neon sign glowing over the dining room at night"
-    class="hero-img"
-    widths={[768, 1360]}
-    sizes="100vw"
-    loading="eager"
-    fetchpriority="high"
-  />
+  <div class="hero-slides">
+    {slides.map((sl, i) => (
+      <Image
+        src={sl.src}
+        alt={i === 0 ? sl.alt : ''}
+        aria-hidden={i === 0 ? undefined : 'true'}
+        class="hero-img"
+        style={`--i:${i}; object-position:${sl.pos}`}
+        widths={[768, 1280]}
+        sizes="100vw"
+        loading={i === 0 ? 'eager' : 'lazy'}
+        fetchpriority={i === 0 ? 'high' : undefined}
+      />
+    ))}
+  </div>
   <div class="hero-shade" aria-hidden="true"></div>
 
   <div class="container hero-content">
@@ -49,11 +66,15 @@ import { SITE } from '../config/site';
     padding-block: calc(var(--nav-h) + 48px) clamp(48px, 7vw, 88px);
     overflow: hidden;
   }
+  .hero-slides { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
   .hero-img {
-    position: absolute; inset: 0; z-index: -2;
-    width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%;
-    animation: hero-zoom 18s ease-out both;
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0;
+    animation: hero-fade 24s linear infinite;
+    animation-delay: calc(var(--i) * 6s);
   }
+  .hero-img:first-child { opacity: 1; }
   .hero-shade {
     position: absolute; inset: 0; z-index: -1;
     background:
@@ -87,7 +108,7 @@ import { SITE } from '../config/site';
   .hero-facts strong { color: var(--text); }
 
   @media (min-width: 1024px) {
-    .hero-img { left: auto; width: 74%; }
+    .hero-slides { left: auto; width: 74%; }
     .hero-shade {
       background:
         linear-gradient(90deg, var(--bg) 26%, rgba(20, 16, 14, 0.75) 40%, rgba(20, 16, 14, 0.1) 70%),
@@ -96,7 +117,26 @@ import { SITE } from '../config/site';
     }
   }
 
-  @keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+  /* Each photo: fade in, slow push-in, fade out — 6s on screen in a 24s loop. */
+  @keyframes hero-fade {
+    0% { opacity: 0; transform: scale(1.1); }
+    5% { opacity: 1; }
+    25% { opacity: 1; }
+    30% { opacity: 0; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1); }
+  }
+  .hero-img:first-child { animation-name: hero-fade-first; }
+  @keyframes hero-fade-first {
+    0% { opacity: 1; transform: scale(1.1); }
+    25% { opacity: 1; }
+    30% { opacity: 0; transform: scale(1); }
+    95% { opacity: 0; }
+    100% { opacity: 1; transform: scale(1.1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-img { animation: none; }
+    .hero-img:not(:first-child) { display: none; }
+  }
 
   @media (max-width: 640px) {
     .hero-shade {
