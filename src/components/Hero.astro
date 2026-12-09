@@ -1,17 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import arches from '../assets/photos/arches-booths-wide.jpg';
-import neon from '../assets/photos/storefront-neon.jpg';
-import spread from '../assets/photos/table-spread.jpg';
-import entrance from '../assets/photos/entrance-arch.jpg';
+import cover from '../assets/photos/cover-storefront.jpg';
 
-// Crossfading hero photos (first one loads eagerly).
+// Homepage cover photo.
 const slides = [
-  { src: arches, alt: 'Tufted booths under HakkaLand’s glowing red brick arches', pos: '50% 55%' },
-  { src: neon, alt: 'The HakkaLand neon sign over the dining room', pos: '30% 40%' },
-  { src: spread, alt: 'Satay, momos and mocktails spread across a tiled table', pos: '50% 50%' },
-  { src: entrance, alt: 'The carved HakkaLand arch at the entrance', pos: '40% 50%' },
+  { src: cover, alt: 'HakkaLand’s neon sign above the glass-fronted dining room with tiled tables and blue chairs', pos: '50% 40%' },
 ];
 import { SITE } from '../config/site';
 ---
@@ -75,6 +69,7 @@ import { SITE } from '../config/site';
     animation-delay: calc(var(--i) * 6s);
   }
   .hero-img:first-child { opacity: 1; }
+  .hero-img:only-child { animation: none; }
   .hero-shade {
     position: absolute; inset: 0; z-index: -1;
     background:
