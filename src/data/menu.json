@@ -63,7 +63,7 @@
         ]
       },
       {
-        "name": "Clear Soup Chicken",
+        "name": "Chicken Clear Soup",
         "price": 160,
         "veg": false
       },
@@ -78,17 +78,17 @@
     "category": "Momo & Bao",
     "items": [
       {
-        "name": "Chicken Steam Momo",
+        "name": "Chicken Steamed Momos",
         "price": 220,
         "veg": false
       },
       {
-        "name": "Chicken Pan Fried Momo",
+        "name": "Chicken Pan-Fried Momos",
         "price": 249,
         "veg": false
       },
       {
-        "name": "Chicken Wok Toss Momo",
+        "name": "Chicken Wok-Tossed Momos",
         "price": 249,
         "veg": false
       },
@@ -160,7 +160,7 @@
     ]
   },
   {
-    "category": "Starter Veg",
+    "category": "Veg Starters",
     "items": [
       {
         "name": "Crispy Corn Salt & Pepper",
@@ -210,7 +210,7 @@
     ]
   },
   {
-    "category": "Starter Non-Veg",
+    "category": "Non-Veg Starters",
     "items": [
       {
         "name": "Wasabi Prawn",
@@ -455,7 +455,7 @@
     ]
   },
   {
-    "category": "Tandoori Starter Veg",
+    "category": "Veg Tandoori Starters",
     "items": [
       {
         "name": "Peshawari Paneer Tikka",
@@ -480,7 +480,7 @@
     ]
   },
   {
-    "category": "Tandoori Starter Non-Veg",
+    "category": "Non-Veg Tandoori Starters",
     "items": [
       {
         "name": "Tandoori Murgh",
@@ -773,7 +773,7 @@
         ]
       },
       {
-        "name": "Burnt Garlic Fried Noodles",
+        "name": "Burnt Garlic Noodles",
         "variants": [
           {
             "label": "Veg",
@@ -1178,7 +1178,7 @@
         ]
       },
       {
-        "name": "Thai Curry Green",
+        "name": "Thai Green Curry",
         "variants": [
           {
             "label": "Veg",
